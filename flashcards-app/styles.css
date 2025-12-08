@@ -1,18 +1,24 @@
 /* CSS Variables */
 :root {
-    /* Colors - Light Mode */
-    --primary-color: #3b82f6;
-    --primary-hover: #2563eb;
-    --secondary-color: #6b7280;
-    --secondary-hover: #4b5563;
-    --accent-color: #f59e0b;
-    --accent-hover: #d97706;
+    /* Colors - Light Mode (WCAG AA compliant) */
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-light: #3b82f6;
+    --secondary-color: #374151;
+    --secondary-hover: #1f2937;
+    --accent-color: #d97706;
+    --accent-hover: #b45309;
+    --accent-light: #f59e0b;
     --background-color: #f9fafb;
     --surface-color: #ffffff;
-    --text-color: #1f2937;
-    --text-secondary: #6b7280;
-    --border-color: #e5e7eb;
-    --focus-ring: #3b82f6;
+    --text-color: #111827;
+    --text-secondary: #4b5563;
+    --border-color: #d1d5db;
+    --focus-ring: #2563eb;
+    --error-color: #dc2626;
+    --success-color: #059669;
+    --warning-color: #d97706;
+    --info-color: #2563eb;
     --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.15);
 
@@ -48,21 +54,27 @@
     --transition-speed: 0.2s;
 }
 
-/* Dark Mode */
+/* Dark Mode (prefers-color-scheme: dark) */
 @media (prefers-color-scheme: dark) {
     :root {
         --primary-color: #60a5fa;
         --primary-hover: #93c5fd;
-        --secondary-color: #9ca3af;
-        --secondary-hover: #d1d5db;
+        --primary-light: #93c5fd;
+        --secondary-color: #d1d5db;
+        --secondary-hover: #f3f4f6;
         --accent-color: #fbbf24;
         --accent-hover: #fcd34d;
+        --accent-light: #fcd34d;
         --background-color: #111827;
         --surface-color: #1f2937;
         --text-color: #f3f4f6;
         --text-secondary: #d1d5db;
         --border-color: #374151;
         --focus-ring: #60a5fa;
+        --error-color: #f87171;
+        --success-color: #6ee7b7;
+        --warning-color: #fbbf24;
+        --info-color: #60a5fa;
         --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
         --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.4);
     }
@@ -88,6 +100,117 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+}
+
+/* ========================================================================
+   ACCESSIBILITY UTILITIES
+   ======================================================================== */
+
+/* Screen reader only content - hidden visually but available to screen readers */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Skip to main content link */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--primary-color);
+    color: white;
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-decoration: none;
+    z-index: 100;
+    border-radius: var(--radius-md);
+}
+
+.skip-link:focus {
+    top: 0;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+/* High contrast focus indicator for keyboard navigation */
+*:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ========================================================================
+   EMPTY STATE COMPONENTS
+   ======================================================================== */
+
+.empty-state {
+    text-align: center;
+    padding: var(--spacing-lg);
+    color: var(--text-secondary);
+}
+
+.empty-state-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+    display: block;
+}
+
+.empty-state-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.empty-state-text {
+    margin-bottom: var(--spacing-lg);
+    color: var(--text-secondary);
+}
+
+.empty-state-lg {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+}
+
+.empty-state-tips {
+    list-style: none;
+    text-align: left;
+    display: inline-block;
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background-color: var(--surface-color);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.empty-state-tips li {
+    padding: var(--spacing-sm);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.empty-state-tips strong {
+    color: var(--text-color);
 }
 
 /* Header */
@@ -302,6 +425,7 @@ body {
     font-size: var(--font-size-lg);
     color: var(--text-color);
     backface-visibility: hidden;
+
 }
 
 .card-back {
@@ -315,6 +439,7 @@ body {
     font-size: var(--font-size-base);
     color: var(--text-secondary);
     font-weight: var(--font-weight-medium);
+
 }
 
 /* Controls */
@@ -537,7 +662,7 @@ body {
     width: 100%;
     padding: var(--spacing-sm) var(--spacing-md);
     font-size: var(--font-size-base);
-    border: 1px solid var(--border-color);
+    border: 2px solid var(--border-color);
     border-radius: var(--radius-md);
     background-color: var(--surface-color);
     color: var(--text-color);
@@ -550,7 +675,41 @@ body {
 .form-input:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-input:invalid:not(:placeholder-shown) {
+    border-color: var(--error-color);
+}
+
+.form-input:invalid:not(:placeholder-shown):focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.form-hint {
+    display: block;
+    margin-top: var(--spacing-xs);
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.form-errors {
+    margin: var(--spacing-md) 0;
+    padding: var(--spacing-md);
+    background-color: rgba(220, 38, 38, 0.1);
+    border: 1px solid var(--error-color);
+    border-radius: var(--radius-md);
+    color: var(--error-color);
+    font-size: var(--font-size-sm);
+    display: none;
+}
+
+.form-errors.active {
+    display: block;
+}
+
+.form-errors p {
+    margin: var(--spacing-sm) 0;
 }
 
 .modal-footer {
