@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>Flashcards</h1>
+            <button id="newDeckBtn" class="btn btn-primary">+ New Deck</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar for Decks -->
+        <aside class="sidebar">
+            <h2>Decks</h2>
+            <nav class="deck-list" aria-label="Deck navigation">
+                <ul id="decks" role="list">
+                    <!-- Decks will be populated here -->
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Area for Cards -->
+        <main class="main">
+            <!-- Deck Header -->
+            <div class="deck-header">
+                <h2 id="deckTitle">Select a Deck</h2>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="search-container">
+                    <input type="text" id="searchInput" class="search-box" placeholder="Search cards..." aria-label="Search cards">
+                </div>
+                <div class="toolbar-buttons">
+                    <button id="shuffleBtn" class="btn btn-secondary" aria-label="Shuffle cards">Shuffle</button>
+                    <button id="newCardBtn" class="btn btn-primary" aria-label="Add new card">+ New Card</button>
+                </div>
+            </div>
+
+            <!-- Card Area -->
+            <div class="card-area">
+                <div id="card" class="card" role="article" aria-label="Flashcard">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <p>Select a deck to start</p>
+                        </div>
+                        <div class="card-back" style="display: none;">
+                            <p>Card back content</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-counter">
+                    <span id="cardProgress">0 / 0</span>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button id="prevBtn" class="btn btn-secondary" aria-label="Previous card">← Previous</button>
+                <button id="flipBtn" class="btn btn-accent" aria-label="Flip card">Flip</button>
+                <button id="nextBtn" class="btn btn-secondary" aria-label="Next card">Next →</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>💡 Click a deck to start studying. Use arrow buttons or keyboard (← →) to navigate. Press space to flip.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
