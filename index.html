@@ -1,159 +1,271 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Flashcards App - Study smarter with interactive flashcards">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Flashcards App - Study smarter with interactive flashcards"
+    />
     <title>Flashcards App</title>
-    <link rel="stylesheet" href="./styles.css" defer>
+    <link rel="stylesheet" href="./styles.css" defer />
     <script src="./app.js" defer></script>
-</head>
-<body>
+  </head>
+  <body>
     <!-- Accessibility: Skip to main content link -->
     <a href="#main" class="skip-link">Skip to main content</a>
 
     <!-- Header -->
     <header class="header" role="banner">
-        <div class="header-content">
-            <h1>📚 Flashcards</h1>
-            <button id="newDeckBtn" class="btn btn-primary" aria-label="Create new deck">+ New Deck</button>
-        </div>
+      <div class="header-content">
+        <h1>📚 Flashcards</h1>
+        <button
+          id="newDeckBtn"
+          class="btn btn-primary"
+          aria-label="Create new deck"
+        >
+          + New Deck
+        </button>
+      </div>
     </header>
 
     <div class="container">
-        <!-- Sidebar for Decks -->
-        <aside class="sidebar" role="complementary" aria-label="Deck list">
-            <h2>Your Decks</h2>
-            
-            <!-- Empty state for no decks -->
-            <div id="emptyDecksState" class="empty-state" role="status" aria-live="polite">
-                <p class="empty-state-icon">📂</p>
-                <p class="empty-state-title">No Decks Yet</p>
-                <p class="empty-state-text">Create your first deck to get started</p>
-            </div>
+      <!-- Sidebar for Decks -->
+      <aside class="sidebar" role="complementary" aria-label="Deck list">
+        <h2>Your Decks</h2>
 
-            <nav class="deck-list" aria-label="Available decks">
-                <ul id="decks" role="list">
-                    <!-- Decks will be populated here -->
-                </ul>
-            </nav>
-        </aside>
+        <!-- Empty state for no decks -->
+        <div
+          id="emptyDecksState"
+          class="empty-state"
+          role="status"
+          aria-live="polite"
+        >
+          <p class="empty-state-icon">📂</p>
+          <p class="empty-state-title">No Decks Yet</p>
+          <p class="empty-state-text">Create your first deck to get started</p>
+        </div>
 
-        <!-- Main Area for Cards -->
-        <main id="main" class="main" role="main">
-            <!-- Deck Header -->
-            <div class="deck-header">
-                <h2 id="deckTitle">Select a Deck to Start</h2>
-                <p id="deckDescription" class="deck-description" aria-live="polite"></p>
-            </div>
+        <nav class="deck-list" aria-label="Available decks">
+          <ul id="decks" role="list">
+            <!-- Decks will be populated here -->
+          </ul>
+        </nav>
+      </aside>
 
-            <!-- Empty state for no deck selected -->
-            <div id="emptyMainState" class="empty-state empty-state-lg" role="status" aria-live="polite">
-                <p class="empty-state-icon" aria-hidden="true">🎯</p>
-                <p class="empty-state-title">Welcome to Flashcards</p>
-                <p class="empty-state-text">Select a deck from the sidebar to begin studying</p>
-                <ul class="empty-state-tips" aria-label="How to get started">
-                    <li><strong>Space:</strong> Flip card</li>
-                    <li><strong>← →:</strong> Navigate cards</li>
-                    <li><strong>Right-click:</strong> Edit or delete</li>
-                </ul>
-            </div>
+      <!-- Main Area for Cards -->
+      <main id="main" class="main" role="main">
+        <!-- Deck Header -->
+        <div class="deck-header">
+          <h2 id="deckTitle">Select a Deck to Start</h2>
+          <p
+            id="deckDescription"
+            class="deck-description"
+            aria-live="polite"
+          ></p>
+        </div>
 
-            <!-- Toolbar -->
-            <div class="toolbar" aria-label="Study controls">
-                <div class="search-container">
-                    <label for="searchInput" class="sr-only">Search cards</label>
-                    <input type="text" id="searchInput" class="search-box" placeholder="Search cards..." aria-label="Search cards in current deck">
-                </div>
-                <div class="toolbar-buttons">
-                    <button id="shuffleBtn" class="btn btn-secondary" aria-label="Shuffle cards in random order">🔀 Shuffle</button>
-                    <button id="newCardBtn" class="btn btn-primary" aria-label="Add new card to current deck">+ New Card</button>
-                </div>
-            </div>
+        <!-- Empty state for no deck selected -->
+        <div
+          id="emptyMainState"
+          class="empty-state empty-state-lg"
+          role="status"
+          aria-live="polite"
+        >
+          <p class="empty-state-icon" aria-hidden="true">🎯</p>
+          <p class="empty-state-title">Welcome to Flashcards</p>
+          <p class="empty-state-text">
+            Select a deck from the sidebar to begin studying
+          </p>
+          <ul class="empty-state-tips" aria-label="How to get started">
+            <li><strong>Space:</strong> Flip card</li>
+            <li><strong>← →:</strong> Navigate cards</li>
+            <li><strong>Right-click:</strong> Edit or delete</li>
+          </ul>
+        </div>
 
-            <!-- Card Area -->
-            <div class="card-area" aria-label="Card study area">
-                <div id="card" class="card" role="article" aria-label="Flashcard" tabindex="0">
-                    <div class="card-inner">
-                        <div class="card-front">
-                            <p>Select a deck to start</p>
-                        </div>
-                        <div class="card-back" style="display: none;">
-                            <p>Card back content</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="card-counter" aria-live="polite" aria-label="Card progress">
-                    <span id="cardProgress" aria-atomic="true">0 / 0</span>
-                </div>
-            </div>
+        <!-- Toolbar -->
+        <div class="toolbar" aria-label="Study controls">
+          <div class="search-container">
+            <label for="searchInput" class="sr-only">Search cards</label>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-box"
+              placeholder="Search cards..."
+              aria-label="Search cards in current deck"
+            />
+          </div>
+          <div class="toolbar-buttons">
+            <button
+              id="shuffleBtn"
+              class="btn btn-secondary"
+              aria-label="Shuffle cards in random order"
+            >
+              🔀 Shuffle
+            </button>
+            <button
+              id="newCardBtn"
+              class="btn btn-primary"
+              aria-label="Add new card to current deck"
+            >
+              + New Card
+            </button>
+          </div>
+        </div>
 
-            <!-- Controls -->
-            <div class="controls" role="group" aria-label="Navigation buttons">
-                <button id="prevBtn" class="btn btn-secondary" aria-label="Previous card">← Previous</button>
-                <button id="flipBtn" class="btn btn-accent" aria-label="Flip card to show answer">Flip</button>
-                <button id="nextBtn" class="btn btn-secondary" aria-label="Next card">Next →</button>
+        <!-- Card Area -->
+        <div class="card-area" aria-label="Card study area">
+          <div
+            id="card"
+            class="card"
+            role="article"
+            aria-label="Flashcard"
+            tabindex="0"
+          >
+            <div class="card-inner">
+              <div class="card-front">
+                <p>Select a deck to start</p>
+              </div>
+              <div class="card-back" style="display: true">
+                <p>Card back content</p>
+              </div>
             </div>
-        </main>
+          </div>
+          <div
+            class="card-counter"
+            aria-live="polite"
+            aria-label="Card progress"
+          >
+            <span id="cardProgress" aria-atomic="true">0 / 0</span>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls" role="group" aria-label="Navigation buttons">
+          <button
+            id="prevBtn"
+            class="btn btn-secondary"
+            aria-label="Previous card"
+          >
+            ← Previous
+          </button>
+          <button
+            id="flipBtn"
+            class="btn btn-accent"
+            aria-label="Flip card to show answer"
+          >
+            Flip
+          </button>
+          <button id="nextBtn" class="btn btn-secondary" aria-label="Next card">
+            Next →
+          </button>
+        </div>
+      </main>
     </div>
 
     <!-- Footer -->
     <footer class="footer" role="contentinfo">
-        <p>💡 <strong>Keyboard shortcuts:</strong> Space (flip) | ← → (navigate) | Right-click (edit/delete)</p>
+      <p>
+        💡 <strong>Keyboard shortcuts:</strong> Space (flip) | ← → (navigate) |
+        Right-click (edit/delete)
+      </p>
     </footer>
 
     <!-- Card Modal -->
-    <div id="cardModal" class="modal" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
-        <div class="modal-overlay" aria-hidden="true"></div>
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="modalTitle">New Card</h3>
-                <button id="closeModalBtn" class="modal-close" aria-label="Close dialog">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <form id="cardForm" class="card-form" novalidate>
-                <div class="form-group">
-                    <label for="cardFront">Front <span aria-label="required">*</span></label>
-                    <textarea 
-                        id="cardFront" 
-                        class="form-input" 
-                        placeholder="Enter question..." 
-                        required
-                        aria-required="true"
-                        aria-describedby="frontHint">
-                    </textarea>
-                    <small id="frontHint" class="form-hint">This is the question or prompt side</small>
-                </div>
-                <div class="form-group">
-                    <label for="cardBack">Back <span aria-label="required">*</span></label>
-                    <textarea 
-                        id="cardBack" 
-                        class="form-input" 
-                        placeholder="Enter answer..." 
-                        required
-                        aria-required="true"
-                        aria-describedby="backHint">
-                    </textarea>
-                    <small id="backHint" class="form-hint">This is the answer side</small>
-                </div>
-                <div id="formErrors" class="form-errors" role="alert" aria-live="assertive" aria-atomic="true"></div>
-                <div class="modal-footer">
-                    <button type="button" id="cancelCardBtn" class="btn btn-secondary">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Save Card</button>
-                </div>
-            </form>
+    <div
+      id="cardModal"
+      class="modal"
+      role="dialog"
+      aria-labelledby="modalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-overlay" aria-hidden="true"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modalTitle">New Card</h3>
+          <button
+            id="closeModalBtn"
+            class="modal-close"
+            aria-label="Close dialog"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
         </div>
+        <form id="cardForm" class="card-form" novalidate>
+          <div class="form-group">
+            <label for="cardFront"
+              >Front <span aria-label="required">*</span></label
+            >
+            <textarea
+              id="cardFront"
+              class="form-input"
+              placeholder="Enter question..."
+              required
+              aria-required="true"
+              aria-describedby="frontHint"
+            >
+            </textarea>
+            <small id="frontHint" class="form-hint"
+              >This is the question or prompt side</small
+            >
+          </div>
+          <div class="form-group">
+            <label for="cardBack"
+              >Back <span aria-label="required">*</span></label
+            >
+            <textarea
+              id="cardBack"
+              class="form-input"
+              placeholder="Enter answer..."
+              required
+              aria-required="true"
+              aria-describedby="backHint"
+            >
+            </textarea>
+            <small id="backHint" class="form-hint"
+              >This is the answer side</small
+            >
+          </div>
+          <div
+            id="formErrors"
+            class="form-errors"
+            role="alert"
+            aria-live="assertive"
+            aria-atomic="true"
+          ></div>
+          <div class="modal-footer">
+            <button type="button" id="cancelCardBtn" class="btn btn-secondary">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary">Save Card</button>
+          </div>
+        </form>
+      </div>
     </div>
 
     <!-- Card Actions Menu (for edit/delete) -->
-    <div id="cardActionsMenu" class="card-actions-menu hidden" role="menu" aria-hidden="true">
-        <button class="menu-item" data-action="edit" role="menuitem">✏️ Edit</button>
-        <button class="menu-item" data-action="delete" role="menuitem">🗑️ Delete</button>
+    <div
+      id="cardActionsMenu"
+      class="card-actions-menu hidden"
+      role="menu"
+      aria-hidden="true"
+    >
+      <button class="menu-item" data-action="edit" role="menuitem">
+        ✏️ Edit
+      </button>
+      <button class="menu-item" data-action="delete" role="menuitem">
+        🗑️ Delete
+      </button>
     </div>
 
     <!-- Notifications Area for Screen Readers -->
-    <div id="notifications" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
-
-</body>
+    <div
+      id="notifications"
+      class="sr-only"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+  </body>
 </html>
